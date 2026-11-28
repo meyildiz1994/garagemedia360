@@ -156,33 +156,13 @@ h2.t{font:600 clamp(34px,5vw,84px)/.92 Poppins,sans-serif;letter-spacing:-.04em;
 .ctl{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:820px){.ctg{grid-template-columns:1fr}}
 
-/* iletişim */
-#iletisim{padding-block:clamp(80px,10vw,140px);border-bottom:1px solid var(--line)}
-.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
-.ci{color:var(--mute);max-width:36ch;margin:0 0 36px}
-.cd{margin:0;display:grid;gap:22px}
-.cd dt{font-size:13px;color:var(--mute);margin-bottom:4px}
-.cd dd{margin:0;font-size:17px;font-weight:500}
-.cd a{transition:color .3s}.cd a:hover{color:var(--or)}
-.cd .so{display:flex;flex-wrap:wrap;gap:6px 18px}
-.cf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.cf .w{grid-column:1/-1}
-.cf label span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.cf input,.cf textarea,.cf select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);padding:10px 0;border-radius:0;transition:border-color .3s;outline:0}
-.cf textarea{resize:vertical;min-height:120px}
-.cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--or)}
-.cf .bad{border-color:#c0392b}
-.fb{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
-.fb small{color:var(--mute);font-size:14px}
-@media(max-width:820px){.cg{grid-template-columns:1fr}}
-@media(max-width:520px){.cf{grid-template-columns:1fr}}
 
 footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
 .gm{display:block;width:clamp(84px,11vw,150px);height:auto;color:var(--ink)}
 .fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;font-size:15px}
 .fc b{display:block;font-weight:500;margin-bottom:8px}
 .fc a,.fc p{display:block;color:var(--mute);margin:0;padding:3px 0}
-.fc a:hover{color:var(--or)}
+.fc a:hover,.legal a:hover{color:var(--or)}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--mute)}
 @media(max-width:700px){footer{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#door{display:none}.reel{clip-path:none!important}}
@@ -195,8 +175,8 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 
 <nav id="nav" class="px">
   <a href="#hero" class="logo" aria-label="Garage Media 360"><svg viewBox="0 0 752 294" aria-hidden="true"><use href="#gml"/></svg></a>
-  <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
-  <a href="#iletisim" class="btn mag">Teklif al</a>
+  <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+  <a href="iletisim.html#form" class="btn mag">Teklif al</a>
 </nav>
 
 <header id="hero" class="px">
@@ -257,32 +237,10 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
     <div>
       <h2 id="ct"><span class="ln">Sıradaki</span><span class="ln">proje sizin.</span></h2>
       <div class="ctl">
-        <a class="btn mag" href="#iletisim">İletişime geçin <span aria-hidden="true">→</span></a>
+        <a class="btn mag" href="iletisim.html">İletişime geçin <span aria-hidden="true">→</span></a>
         <a class="btn lt mag" href="https://www.instagram.com/garagemedia360/">@garagemedia360</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="iletisim" class="px">
-  <div class="cg">
-    <div>
-      <h2 class="t">İletişim</h2>
-      <p class="ci">Projenizi kısaca anlatın, size dönüş yapalım.</p>
-      <dl class="cd">
-        <div><dt>E-posta</dt><dd><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></dd></div>
-        <div><dt>Adres</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Halkal%C4%B1+Merkez+Mah.+1.+%C4%B0kitelli+Cad.+No%3A25G+K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece+%C4%B0stanbul">Halkalı Merkez Mah. 1. İkitelli Cad. No:25G<br>Küçükçekmece / İstanbul</a></dd></div>
-        <div><dt>Sosyal</dt><dd class="so"><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></dd></div>
-      </dl>
-    </div>
-    <form class="cf" id="cf" novalidate>
-      <label><span>Ad</span><input name="ad" autocomplete="given-name" required></label>
-      <label><span>Soyad</span><input name="soyad" autocomplete="family-name"></label>
-      <label class="w"><span>E-posta</span><input name="eposta" type="email" autocomplete="email" required></label>
-      <label class="w"><span>Konu</span><select name="konu"><option>Sosyal medya yönetimi</option><option>Reklam ve video çekimi</option><option>Dijital kampanya</option><option>Etkinlik ve PR</option><option>Marka stratejisi</option><option>Web ve UX-UI</option><option>Diğer</option></select></label>
-      <label class="w"><span>Mesajınız</span><textarea name="mesaj" rows="5" required></textarea></label>
-      <div class="w fb"><button class="btn or mag" type="submit">Gönder <span aria-hidden="true">→</span></button><small id="cfm" role="status"></small></div>
-    </form>
   </div>
 </section>
 
@@ -291,9 +249,9 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
   <div class="fc">
     <div><b>Adres</b><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></div>
     <div><b>Takip edin</b><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></div>
-    <div><b>Menü</b><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a></div>
+    <div><b>Menü</b><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a><a href="iletisim.html">İletişim</a></div>
   </div>
-  <div class="legal"><span>© 2026 Garage Media 360</span><span>Gizlilik Politikası · Erişilebilirlik Bildirimi</span></div>
+  <div class="legal"><span>© 2026 Garage Media 360</span><span><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="erisilebilirlik.html">Erişilebilirlik Bildirimi</a></span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -327,10 +285,6 @@ $$('#ct .ln').forEach(ln=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nod
 document.fonts&&document.fonts.ready.then(()=>{window.ScrollTrigger&&ScrollTrigger.refresh()});
 /* son işler kartı */
 const its=$$('#nw .it');let cur=0;its.forEach((e,i)=>e.style.transform=i?'translateY(110%)':'none');
-/* iletişim formu: e-posta uygulamasında hazır mesaj açar */
-{const f=$('#cf'),m=$('#cfm');f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim()&&(i.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.classList.toggle('bad',!v);if(!v)ok=false});if(!ok){m.textContent='Lütfen işaretli alanları doldurun.';return}
- const d=Object.fromEntries(new FormData(f));const body=`Ad Soyad: ${d.ad} ${d.soyad}\nE-posta: ${d.eposta}\nKonu: ${d.konu}\n\n${d.mesaj}`;
- location.href='mailto:garage@garagemedia360.com?subject='+encodeURIComponent('Web sitesi: '+d.konu)+'&body='+encodeURIComponent(body);m.textContent='E-posta uygulamanız açılıyor. Açılmazsa garage@garagemedia360.com adresine yazabilirsiniz.'})}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!window.gsap||reduce){$('#door')?.remove();$('.reel').style.clipPath='none'}
 else{
