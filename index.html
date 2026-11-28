@@ -55,16 +55,25 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:760px){nav ul{display:none}}
 
 /* hero */
-#hero{min-height:100svh;display:grid;align-content:end;padding-top:120px;position:relative;overflow:hidden}
-#hero h1{font-size:clamp(44px,10.5vw,184px);text-transform:uppercase}
-#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
-#hero h1 .ch,#cta .ch{display:inline-block;will-change:transform}.wd{display:inline-block;white-space:nowrap}
-#hero h1 em{font-style:normal;font-stretch:62%;font-weight:300;color:var(--acc)}
-.hfoot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;margin-top:clamp(24px,4vw,56px)}
-#ring{position:absolute;right:max(5vw,16px);top:clamp(96px,14vh,160px);width:clamp(120px,15vw,200px);aspect-ratio:1}
-#ring svg{width:100%;height:100%;animation:spin 18s linear infinite}
-#ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(28px,3.4vw,48px)/1 Archivo,sans-serif;font-stretch:125%}
-@keyframes spin{to{transform:rotate(360deg)}}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px max(5vw,16px) clamp(28px,4vw,56px);position:relative}
+.hmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-bottom:auto}
+.hmeta span:last-child{text-align:right}
+#ht{text-transform:uppercase;white-space:nowrap;font-stretch:125%;font-weight:800;line-height:.78;letter-spacing:-.035em;font-size:17.5vw;margin:0 0 0 -.04em}
+#ht .ln{display:block;overflow:hidden;padding:.06em 0 .02em}
+#ht .ch,#cta .ch{display:inline-block;will-change:transform}.wd{display:inline-block;white-space:nowrap}
+.hsub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,4vw,64px);align-items:end;margin-top:clamp(12px,1.6vw,24px)}
+.hw{font:300 clamp(36px,6.4vw,112px)/.85 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+.hsub p{margin:0;max-width:40ch;color:var(--mute);font-size:clamp(15px,1.15vw,17px);justify-self:center}
+@media(max-width:700px){#hero{min-height:80svh}.reel{clip-path:inset(16% 5% 16% 5% round 18px)}.hmeta{grid-template-columns:1fr 1fr}.hmeta span:nth-child(2){display:none}.hsub{grid-template-columns:1fr auto}.hsub p{grid-column:1/-1;grid-row:2;justify-self:start}}
+#reel{height:100svh;display:grid;place-items:center;overflow:hidden}
+.reel{width:100%;height:100%;clip-path:inset(14% 18% 14% 18% round 24px)}
+.reel-in{position:relative;width:100%;height:100%;background:#16171a;overflow:hidden}
+.slats{position:absolute;inset:-20% 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),radial-gradient(60% 70% at 70% 40%,#3a1410,transparent 70%),radial-gradient(50% 60% at 25% 75%,#1d2230,transparent 70%);animation:pan 14s ease-in-out infinite alternate}
+@keyframes pan{to{transform:translateY(8%) scale(1.06)}}
+.play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(72px,8vw,112px);aspect-ratio:1;border-radius:50%;border:0;background:var(--ink);color:#0f1012;display:grid;place-items:center;cursor:pointer}
+.rl,.rr{position:absolute;bottom:clamp(16px,3vw,40px);font-size:14px;color:var(--ink)}
+.rl{left:clamp(16px,3vw,40px);font:700 clamp(20px,2.4vw,36px)/1 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase}
+.rr{right:clamp(16px,3vw,40px);color:var(--mute)}
 .glow{position:absolute;width:60vw;aspect-ratio:1;left:50%;top:40%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,61,46,.18),transparent);filter:blur(20px);pointer-events:none;z-index:-1}
 
 /* marquee */
@@ -89,7 +98,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .card .art{position:absolute;right:-20%;top:-10%;width:80%;aspect-ratio:1;border-radius:50%;opacity:.9;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art{transform:scale(1.18) rotate(30deg)}
 @media(max-width:899px){.track{width:auto;flex-direction:column}.card{width:auto;aspect-ratio:auto;min-height:380px}.card .art{width:52%;right:-12%;top:-14%}}
-@media(max-width:600px){#ring{width:96px;top:84px}}
+
 
 /* 360 süreç */
 #p360 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -134,7 +143,7 @@ footer a{display:inline-block;padding:4px 0;margin-right:16px}
 footer a:hover{color:var(--ink)}
 .big{font:800 clamp(48px,14.5vw,250px)/.8 Archivo,sans-serif;font-stretch:125%;text-align:center;padding:0 0 3vw;color:var(--bg2);white-space:nowrap;overflow:hidden}
 .big span{display:inline-block}
-@media (prefers-reduced-motion:reduce){#ring svg{animation:none}#door,#load{display:none}}
+@media (prefers-reduced-motion:reduce){#reel .reel{clip-path:none}.slats{animation:none}#door,#load{display:none}}
 </style>
 </head>
 <body>
@@ -148,22 +157,26 @@ footer a:hover{color:var(--ink)}
   <a href="#cta" class="btn mag">Proje başlat</a>
 </nav>
 
-<header id="hero" class="band">
-  <div class="glow"></div>
-  <div id="ring" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-      <text font-family="Inter" font-size="13.4" fill="#efece6" letter-spacing="2.6"><textPath href="#c">STRATEJİ • YARATICILIK • PRODÜKSİYON • ETKİ • </textPath></text></svg>
-    <b>360</b>
+<header id="hero">
+  <div class="hmeta">
+    <span>Medya ve iletişim ajansı</span>
+    <span>Strateji, içerik, prodüksiyon, medya</span>
+    <span>Küçükçekmece, İstanbul</span>
   </div>
-  <div class="wrap" style="width:100%">
-    <p class="tag">Yeni nesil medya ve iletişim ajansı · İstanbul</p>
-    <h1 class="d" id="ht"><span class="ln">Fikirler</span><span class="ln"><em>garajda</em> doğar,</span><span class="ln">sahnede büyür.</span></h1>
-    <div class="hfoot">
-      <p class="lead">Yaratıcılığı stratejiyle birleştirip markaları dijital dünyada güvenle ileri taşıyoruz. Sosyal medyadan performans reklamına, içerikten etkinliğe 360°.</p>
-      <a href="#svc" class="btn acc mag">Hizmetlerimizi gör <span aria-hidden="true">↓</span></a>
-    </div>
+  <h1 class="d" id="ht" lang="en" aria-label="Garage Media 360"><span class="ln">Garage</span></h1>
+  <div class="hsub">
+    <span class="hw" lang="en">Media</span>
+    <p>Yaratıcılığı stratejiyle birleştirip markaları dijitalde ileri taşıyoruz. Sosyal medyadan performans reklamına, içerikten etkinliğe.</p>
+    <span class="hw">360°</span>
   </div>
 </header>
+<section id="reel" aria-label="Showreel">
+  <div class="reel"><div class="reel-in">
+    <div class="slats"></div>
+    <button class="play mag" data-hover="İzle" aria-label="Showreel'i oynat"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
+    <span class="rl">Showreel</span><span class="rr">Video buraya gelecek</span>
+  </div></div>
+</section>
 
 <div class="mq" aria-hidden="true"><div class="row" style="display:inline-flex"></div></div>
 
@@ -240,6 +253,9 @@ document.querySelectorAll('#ht .ln, #ct .ln').forEach(ln=>{
 const m=$('#mtxt');const accW=['garajda','360°','uçtan','uca'];
 m.innerHTML=m.textContent.split(' ').map(w=>`<span class="w${accW.some(a=>w.startsWith(a))?' a':''}">${w}</span>`).join(' ');
 
+/* GARAGE yazısını tam genişliğe oturt */
+const fitH=()=>{const h=$('#ht'),w=$('#hero').clientWidth-2*Math.max(innerWidth*.05,16);h.style.fontSize='100px';const cw=h.querySelector('.wd').getBoundingClientRect().width;h.style.fontSize=(100*w/cw)+'px'};
+fitH();addEventListener('resize',fitH);document.fonts&&document.fonts.ready.then(()=>{fitH();window.ScrollTrigger&&ScrollTrigger.refresh()});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!window.gsap||reduce){document.querySelectorAll('#mani .w').forEach(w=>w.style.opacity=1);$('#door')?.remove();$('#load')?.remove();$('#arc').style.strokeDashoffset=0;$('#deg').textContent='360°';document.querySelectorAll('.steps li').forEach(l=>l.classList.add('on'))}
 else{
@@ -250,17 +266,18 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 
 /* intro: sayaç 0→360, kepenk kalkar, başlık yükselir */
 const c={v:0};
-gsap.set('#ht .ch',{yPercent:110});gsap.set('#hero .tag,#hero .hfoot,#ring,nav',{autoAlpha:0,y:20});
+gsap.set('#ht .ch',{yPercent:105});gsap.set('.hmeta span,.hsub>*,nav',{autoAlpha:0,y:16});
 const intro=gsap.timeline({onComplete:()=>{lenis?.start();$('#door').remove();$('#load').remove()}});
 intro.to(c,{v:360,duration:1.3,ease:'power2.inOut',onUpdate:()=>$('#cnt').textContent=Math.round(c.v)+'°'})
  .to('#load',{autoAlpha:0,duration:.3})
  .to('#door i',{yPercent:-100,duration:.9,ease:'power4.inOut',stagger:{each:.05,from:'end'}},'<')
- .to('#ht .ch',{yPercent:0,duration:1.1,ease:'expo.out',stagger:.018},'-=.55')
- .to('#hero .tag,#hero .hfoot,#ring,nav',{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.08},'-=.8');
+ .to('#ht .ch',{yPercent:0,duration:1.3,ease:'expo.out',stagger:.05},'-=.55')
+ .to('.hmeta span,.hsub>*,nav',{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.06},'-=.9');
 
 /* hero parallax çıkış */
-gsap.to('#ht',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('#ring',{y:160,rotate:120,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#ht .ch',{yPercent:-30,ease:'none',stagger:.02,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+/* showreel kadrajı scroll ile tam ekrana açılır */
+gsap.timeline({scrollTrigger:{trigger:'#reel',start:'top top',end:'+=120%',pin:true,scrub:.8}}).to('.reel',{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'}).from('.rl,.rr',{opacity:0,y:20,ease:'none'},.5);
 
 /* marquee: scroll hızına tepki */
 const mq=gsap.to('.mq .row',{xPercent:-50,duration:22,ease:'none',repeat:-1});
