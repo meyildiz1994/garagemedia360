@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Media 360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kendinden emin, az konuşan, sahne ışığı altında bir stüdyo.
+   IDEA: garaj kapısı. Site bir garajın kepengi gibi açılır; fikirler içeride doğar.
+   PICTURE: kalkan kepenk lamelleri, dönen 360° halkası, scroll ile çizilen çember.
+   COLOUR and TYPE: grafit zemin, kırık beyaz, tek sinyal rengi (ikaz kırmızısı). Archivo geniş/dar + Inter.
+   LAYOUT: tam ekran bantlar, pinlenen yatay hizmet şeridi, ofsetli iş ızgarası, devasa kapanış. */
+:root{color-scheme:dark;--bg:#0f1012;--bg2:#17181b;--ink:#efece6;--mute:#8d8a84;--line:#2a2b2f;--acc:#ff3d2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.d{font-family:Archivo,Impact,sans-serif;font-stretch:112%;font-weight:800;line-height:.92;letter-spacing:-.02em;margin:0}
+.band{padding:clamp(72px,10vw,160px) max(5vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:46ch}
+.tag{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+
+/* kepenk + yükleme */
+#door{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:repeat(9,1fr);pointer-events:none}
+#door i{display:block;background:repeating-linear-gradient(180deg,#232428 0 calc(100% - 6px),#0b0b0c calc(100% - 6px) 100%),#1c1d20;box-shadow:inset 0 1px 0 #34363b}
+#load{position:fixed;inset:0;z-index:101;display:flex;align-items:flex-end;justify-content:space-between;padding:max(5vw,16px);pointer-events:none}
+#load b{font:800 clamp(64px,16vw,240px)/.8 Archivo,sans-serif;font-stretch:125%}
+#load span{font-size:13px;color:var(--mute)}
+
+/* imleç */
+#cur,#dot{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;translate:-50% -50%}
+#dot{width:6px;height:6px;background:var(--ink)}
+#cur{width:44px;height:44px;border:1px solid rgba(239,236,230,.5);display:grid;place-items:center;font-size:12px;color:#0f1012;transition:width .35s,height .35s,background .35s,border-color .35s}
+#cur.on{width:96px;height:96px;background:var(--ink);border-color:var(--ink)}
+@media (hover:none){#cur,#dot{display:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);mix-blend-mode:difference;transition:transform .5s}
+nav.hide{transform:translateY(-110%)}
+.logo{font:800 18px/1 Archivo,sans-serif;font-stretch:120%;display:flex;gap:6px;align-items:baseline}
+.logo sup{font-size:11px;color:var(--acc)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{position:relative;padding:12px 0}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#0f1012;font-weight:500;font-size:15px;border:0;cursor:pointer}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+#hero{min-height:100svh;display:grid;align-content:end;padding-top:120px;position:relative;overflow:hidden}
+#hero h1{font-size:clamp(44px,10.5vw,184px);text-transform:uppercase}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+#hero h1 .ch,#cta .ch{display:inline-block;will-change:transform}.wd{display:inline-block;white-space:nowrap}
+#hero h1 em{font-style:normal;font-stretch:62%;font-weight:300;color:var(--acc)}
+.hfoot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;margin-top:clamp(24px,4vw,56px)}
+#ring{position:absolute;right:max(5vw,16px);top:clamp(96px,14vh,160px);width:clamp(120px,15vw,200px);aspect-ratio:1}
+#ring svg{width:100%;height:100%;animation:spin 18s linear infinite}
+#ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(28px,3.4vw,48px)/1 Archivo,sans-serif;font-stretch:125%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;width:60vw;aspect-ratio:1;left:50%;top:40%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,61,46,.18),transparent);filter:blur(20px);pointer-events:none;z-index:-1}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.mq .t{display:inline-flex;gap:48px;padding-right:48px;font:700 clamp(28px,4vw,56px)/1 Archivo,sans-serif;font-stretch:90%;text-transform:uppercase}
+.mq .t span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ink)}
+
+/* manifesto */
+#mtxt{font:600 clamp(30px,4.6vw,72px)/1.08 Archivo,sans-serif;font-stretch:100%;margin:28px 0 0;max-width:20ch;text-wrap:balance}
+#mani .w{opacity:.14}
+#mani .w.a{color:var(--acc)}
+
+/* hizmetler yatay */
+#svc{overflow:hidden;background:var(--bg2)}
+#svc .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(72px,10vw,140px) max(5vw,16px) 40px}
+#svc h2{font-size:clamp(44px,7vw,112px)}
+.track{display:flex;gap:20px;padding:0 max(5vw,16px) clamp(72px,8vw,120px);width:max-content}
+.card{width:clamp(280px,34vw,480px);aspect-ratio:4/5;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:var(--bg)}
+.card .n{font:800 15px Archivo,sans-serif;color:var(--acc)}
+.card h3{font:700 clamp(26px,2.4vw,36px)/1.02 Archivo,sans-serif;font-stretch:95%;margin:0 0 12px}
+.card>div{position:relative;z-index:1}.card p{margin:0;color:var(--mute);font-size:15px}
+.card .art{position:absolute;right:-20%;top:-10%;width:80%;aspect-ratio:1;border-radius:50%;opacity:.9;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art{transform:scale(1.18) rotate(30deg)}
+@media(max-width:899px){.track{width:auto;flex-direction:column}.card{width:auto;aspect-ratio:auto;min-height:380px}.card .art{width:52%;right:-12%;top:-14%}}
+@media(max-width:600px){#ring{width:96px;top:84px}}
+
+/* 360 süreç */
+#p360 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.dial{position:relative;aspect-ratio:1;max-width:560px;width:100%}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(64px,10vw,150px)/1 Archivo,sans-serif;font-stretch:125%}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:22px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .5s}
+.steps li.on{opacity:1}
+.steps li span{font:800 15px Archivo,sans-serif;color:var(--acc)}
+.steps h4{margin:0 0 4px;font:700 24px/1.1 Archivo,sans-serif;font-stretch:100%}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:820px){#p360 .grid{grid-template-columns:1fr}}
+
+/* işler */
+#work h2{font-size:clamp(44px,7vw,112px)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
+.works a:nth-child(even){margin-top:clamp(0px,12vw,180px)}
+.wk .img{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;clip-path:inset(0 0 0 0 round 18px)}
+.wk .img div{position:absolute;inset:-15% 0;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .img div{transform:scale(1.06)}
+.wk .img svg{position:absolute;inset:0;width:100%;height:100%}
+.wk .meta{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px}
+.wk .meta b{font:700 22px/1.1 Archivo,sans-serif;font-stretch:100%}
+.wk .meta span{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:640px){.works{grid-template-columns:1fr}.works a:nth-child(even){margin-top:0}}
+
+/* referanslar */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:40px}
+.logos div{aspect-ratio:3/2;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;color:#4b4a47;font:700 18px Archivo,sans-serif;font-stretch:120%;transition:color .3s,background .3s}
+.logos div:hover{color:var(--ink);background:var(--bg2)}
+
+/* kapanış */
+#cta{text-align:center;position:relative;overflow:hidden}
+#cta h2{font-size:clamp(48px,13vw,230px);text-transform:uppercase}
+#cta h2 em{font-style:normal;font-stretch:62%;font-weight:300;color:var(--acc)}
+#cta .btn{margin-top:40px;min-height:64px;padding:0 36px;font-size:17px}
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;font-size:15px;color:var(--mute)}
+footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
+footer a{display:inline-block;padding:4px 0;margin-right:16px}
+footer a:hover{color:var(--ink)}
+.big{font:800 clamp(48px,14.5vw,250px)/.8 Archivo,sans-serif;font-stretch:125%;text-align:center;padding:0 0 3vw;color:var(--bg2);white-space:nowrap;overflow:hidden}
+.big span{display:inline-block}
+@media (prefers-reduced-motion:reduce){#ring svg{animation:none}#door,#load{display:none}}
+</style>
+</head>
+<body>
+<div id="door" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="load" aria-hidden="true"><b id="cnt">0°</b><span>Kepenk açılıyor</span></div>
+<div id="cur"></div><div id="dot"></div>
+
+<nav id="nav">
+  <a href="#hero" class="logo">garage media<sup>360°</sup></a>
+  <ul><li><a href="#svc">Hizmetler</a></li><li><a href="#p360">Yaklaşım</a></li><li><a href="#work">İşler</a></li><li><a href="#ref">Referanslar</a></li></ul>
+  <a href="#cta" class="btn mag">Proje başlat</a>
+</nav>
+
+<header id="hero" class="band">
+  <div class="glow"></div>
+  <div id="ring" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+      <text font-family="Inter" font-size="13.4" fill="#efece6" letter-spacing="2.6"><textPath href="#c">STRATEJİ • YARATICILIK • PRODÜKSİYON • ETKİ • </textPath></text></svg>
+    <b>360</b>
+  </div>
+  <div class="wrap" style="width:100%">
+    <p class="tag">Yeni nesil medya ve iletişim ajansı · İstanbul</p>
+    <h1 class="d" id="ht"><span class="ln">Fikirler</span><span class="ln"><em>garajda</em> doğar,</span><span class="ln">sahnede büyür.</span></h1>
+    <div class="hfoot">
+      <p class="lead">Yaratıcılığı stratejiyle birleştirip markaları dijital dünyada güvenle ileri taşıyoruz. Sosyal medyadan performans reklamına, içerikten etkinliğe 360°.</p>
+      <a href="#svc" class="btn acc mag">Hizmetlerimizi gör <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="row" style="display:inline-flex"></div></div>
+
+<section id="mani" class="band"><div class="wrap">
+  <p class="tag">Neden garaj?</p>
+  <p id="mtxt">Büyük işler hep küçük bir garajda başladı. Cesur, özgün ve sınır tanımayan fikirleri alıp markanız için uçtan uca bir hikâyeye dönüştürüyoruz. Strateji, içerik, prodüksiyon ve medya tek çatı altında.</p>
+</div></section>
+
+<section id="svc">
+  <div class="head"><h2 class="d">Hizmetler</h2><p class="lead">Altı disiplin, tek bir ekip. Her biri tek başına çalışır, birlikte 360° olur.</p></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section id="p360" class="band"><div class="wrap grid">
+  <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#2a2b2f" stroke-width="1"/><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="#ff3d2e" stroke-width="2.4" stroke-linecap="round" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360"/></svg><b id="deg">0°</b></div>
+  <div>
+    <p class="tag">Yaklaşım</p>
+    <h2 class="d" style="font-size:clamp(40px,5vw,76px)">Tam tur, eksiksiz.</h2>
+    <ul class="steps" id="steps"></ul>
+  </div>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="d">Seçili işler</h2><p class="lead">Kampanyadan prodüksiyona, markaların sesi olduğumuz projeler.</p></div>
+  <div class="works" id="works"></div>
+  <p class="note">Görseller ve proje adları yer tutucudur; gerçek işlerle değiştirilecek.</p>
+</div></section>
+
+<section id="ref" class="band" style="padding-top:0"><div class="wrap">
+  <p class="tag">Mutlu müşterilerimiz</p>
+  <div class="logos" id="logos"></div>
+  <p class="note">Logo alanları yer tutucudur; mevcut sitedeki referans logoları buraya gelecek.</p>
+</div></section>
+
+<section id="cta" class="band">
+  <div class="glow" style="top:60%"></div>
+  <p class="tag" style="justify-content:center">Sıradaki proje sizinki olabilir</p>
+  <h2 class="d" id="ct"><span class="ln" style="display:block;overflow:hidden">Hadi</span><span class="ln" style="display:block;overflow:hidden"><em>birlikte</em> üretelim</span></h2>
+  <a href="#cta" class="btn acc mag">Bize yazın <span aria-hidden="true">→</span></a>
+</section>
+
+<footer>
+  <div><b>Adres</b>Halkalı Merkez Mah., Küçükçekmece / İstanbul</div>
+  <div><b>Sosyal</b><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a><a href="#">X</a></div>
+  <div><b>Garage Media 360</b>© 2026 Tüm hakları saklıdır.</div>
+</footer>
+<div class="big" aria-hidden="true"><span>GARAGE·360</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const svc=[
+ ["Marka Stratejisi & Konumlandırma","Markanızın nerede durduğunu ve nereye gideceğini netleştiriyor, rakiplerden ayrışan bir konum kuruyoruz.","#ff3d2e","#ff9a3d"],
+ ["Stratejik İletişim Danışmanlığı","Doğru mesajı, doğru kitleye, doğru anda ulaştıran iletişim planları hazırlıyoruz.","#6b5cff","#00d1ff"],
+ ["PR & Etkinlik Yönetimi","Lansmandan basın buluşmasına, markanızı sahneye taşıyan deneyimler tasarlıyoruz.","#ff3d8b","#ffb36b"],
+ ["Dijital Kampanya Yönetimi","Performans odaklı reklam kurguları, sürekli test ve ölçümle büyüyen kampanyalar.","#00c896","#c8ff3d"],
+ ["Sosyal Medya Yönetimi","İçerik takviminden topluluk yönetimine, markanızın her gün konuşan sesi oluyoruz.","#ffcf3d","#ff3d2e"],
+ ["UX-UI Tasarım & İçerik Pazarlaması","Kullanıcıyı merkeze alan arayüzler ve dönüşüm getiren içerik stratejileri.","#3d8bff","#b43dff"]];
+$('#track').innerHTML=svc.map((s,i)=>`<article class="card" data-hover="Keşfet"><div class="art" style="background:conic-gradient(from ${i*60}deg,${s[2]},${s[3]},${s[2]})"></div><span class="n">0${i+1} / 06</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
+const steps=[["Keşif","Marka, pazar ve kitle analizi. Önce dinliyoruz."],["Strateji","Konum, mesaj ve kanal planı. Yol haritası netleşiyor."],["Üretim","Fikir, içerik ve prodüksiyon. Garajdan çıkan iş."],["Yayın & ölçüm","Kampanya, optimizasyon ve rapor. Tur tamamlanıyor."]];
+$('#steps').innerHTML=steps.map((s,i)=>`<li><span>${(i+1)*90}°</span><div><h4>${s[0]}</h4><p>${s[1]}</p></div></li>`).join('');
+const works=[["Lansman kampanyası","Dijital kampanya · 2026",["#ff3d2e","#2b0b08"]],["Marka yenileme","Strateji & kimlik · 2026",["#6b5cff","#0c0a24"]],["Sosyal medya serisi","İçerik & yönetim · 2025",["#ffcf3d","#2a1d02"]],["Etkinlik deneyimi","PR & etkinlik · 2025",["#00c896","#02221a"]]];
+$('#works').innerHTML=works.map((w,i)=>`<a class="wk" href="#work" data-hover="İncele"><div class="img"><div style="background:radial-gradient(120% 80% at ${30+i*15}% 20%,${w[2][0]},${w[2][1]} 70%)"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.22)">${Array.from({length:9},(_,k)=>`<circle cx="${200+(i%2?60:-60)}" cy="${260}" r="${30+k*28}"/>`).join('')}</g><text x="28" y="470" font-family="Archivo" font-weight="800" font-size="64" fill="rgba(255,255,255,.9)">0${i+1}</text></svg></div></div><div class="meta"><b>${w[0]}</b><span>${w[1]}</span></div></a>`).join('');
+$('#logos').innerHTML=Array.from({length:6},(_,i)=>`<div>LOGO ${i+1}</div>`).join('');
+const mqWords=["Marka stratejisi","Sosyal medya","Prodüksiyon","PR & etkinlik","Dijital kampanya","UX-UI"];
+const t=`<div class="t">${mqWords.map(w=>`<span>${w}</span>`).join('')}</div>`;
+$('.mq .row').innerHTML=t+t;
+/* metni karakter/kelime parçala */
+document.querySelectorAll('#ht .ln, #ct .ln').forEach(ln=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}const wd=document.createElement('span');wd.className='wd';[...w].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch;wd.appendChild(sp)});f.appendChild(wd)});c.replaceWith(f)}else walk(c)})};walk(ln)});
+const m=$('#mtxt');const accW=['garajda','360°','uçtan','uca'];
+m.innerHTML=m.textContent.split(' ').map(w=>`<span class="w${accW.some(a=>w.startsWith(a))?' a':''}">${w}</span>`).join(' ');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||reduce){document.querySelectorAll('#mani .w').forEach(w=>w.style.opacity=1);$('#door')?.remove();$('#load')?.remove();$('#arc').style.strokeDashoffset=0;$('#deg').textContent='360°';document.querySelectorAll('.steps li').forEach(l=>l.classList.add('on'))}
+else{
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{offset:0}):el.scrollIntoView({behavior:'smooth'})}));
+
+/* intro: sayaç 0→360, kepenk kalkar, başlık yükselir */
+const c={v:0};
+gsap.set('#ht .ch',{yPercent:110});gsap.set('#hero .tag,#hero .hfoot,#ring,nav',{autoAlpha:0,y:20});
+const intro=gsap.timeline({onComplete:()=>{lenis?.start();$('#door').remove();$('#load').remove()}});
+intro.to(c,{v:360,duration:1.3,ease:'power2.inOut',onUpdate:()=>$('#cnt').textContent=Math.round(c.v)+'°'})
+ .to('#load',{autoAlpha:0,duration:.3})
+ .to('#door i',{yPercent:-100,duration:.9,ease:'power4.inOut',stagger:{each:.05,from:'end'}},'<')
+ .to('#ht .ch',{yPercent:0,duration:1.1,ease:'expo.out',stagger:.018},'-=.55')
+ .to('#hero .tag,#hero .hfoot,#ring,nav',{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.08},'-=.8');
+
+/* hero parallax çıkış */
+gsap.to('#ht',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#ring',{y:160,rotate:120,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* marquee: scroll hızına tepki */
+const mq=gsap.to('.mq .row',{xPercent:-50,duration:22,ease:'none',repeat:-1});
+let dir=1;ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();if(v)dir=v>0?1:-1;gsap.to(mq,{timeScale:dir*(1+Math.min(Math.abs(v)/350,6)),duration:.2,overwrite:true,onComplete:()=>gsap.to(mq,{timeScale:dir,duration:1})})}});
+
+/* manifesto kelime kelime dolar */
+gsap.to('#mani .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#mtxt',start:'top 80%',end:'bottom 45%',scrub:true}});
+
+/* hizmetler: masaüstünde pinli yatay şerit */
+const mm=gsap.matchMedia();
+mm.add('(min-width:900px)',()=>{const tr=$('#track');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#svc',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}})});
+mm.add('(max-width:899px)',()=>{gsap.utils.toArray('.card').forEach(cd=>gsap.from(cd,{y:60,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:cd,start:'top 88%'}}))});
+
+/* 360 çember çizilir */
+const lis=document.querySelectorAll('#steps li');const d={v:0};
+gsap.timeline({scrollTrigger:{trigger:'#p360',start:'top 65%',end:'bottom 70%',scrub:.6,onUpdate:s=>{const deg=Math.round(s.progress*360);$('#deg').textContent=deg+'°';lis.forEach((l,i)=>l.classList.toggle('on',deg>=i*90+1||(i===0&&deg>0)))}}}).to('#arc',{strokeDashoffset:0,ease:'none'});
+
+/* işler: clip reveal + iç parallax */
+gsap.utils.toArray('.wk').forEach(w=>{const img=w.querySelector('.img');
+ gsap.fromTo(img,{clipPath:'inset(100% 0 0 0 round 18px)'},{clipPath:'inset(0% 0 0 0 round 18px)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:w,start:'top 85%'}});
+ gsap.fromTo(img.firstElementChild,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from(w.querySelector('.meta'),{y:24,opacity:0,duration:.8,delay:.3,scrollTrigger:{trigger:w,start:'top 85%'}})});
+
+/* başlıklar ve logolar */
+gsap.utils.toArray('#svc h2,#work h2,#p360 h2').forEach(h=>gsap.from(h,{yPercent:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+gsap.from('.logos div',{opacity:0,y:20,stagger:.06,duration:.6,scrollTrigger:{trigger:'.logos',start:'top 85%'}});
+gsap.set('#ct .ch',{yPercent:110});
+gsap.to('#ct .ch',{yPercent:0,stagger:.025,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#cta',start:'top 70%'}});
+gsap.from('.big span',{yPercent:60,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+/* nav aşağı kayınca gizlen */
+ScrollTrigger.create({start:120,onUpdate:s=>$('#nav').classList.toggle('hide',s.direction===1&&s.scroll()>400)});
+
+/* imleç + manyetik butonlar */
+if(matchMedia('(hover:hover)').matches){
+ const cur=$('#cur'),dot=$('#dot');const cx=gsap.quickTo(cur,'x',{duration:.45,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.45,ease:'power3'});
+ addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY);gsap.set(dot,{x:e.clientX,y:e.clientY})});
+ document.querySelectorAll('[data-hover]').forEach(el=>{el.addEventListener('pointerenter',()=>{cur.classList.add('on');cur.textContent=el.dataset.hover});el.addEventListener('pointerleave',()=>{cur.classList.remove('on');cur.textContent=''})});
+ document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+}
+}
+}
+</script>
+</body>
+</html>
