@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>(()=>{let t;try{t=localStorage.getItem('gm-tema')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if('scrollRestoration' in history)history.scrollRestoration='manual'})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garage Media 360</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,8 @@
    PICTURE: hero'da gerçek bir set fotoğrafı (Unsplash, ücretsiz lisans), menüde markanın SVG logosu, showreel kadrajı.
    COLOUR and TYPE: markanın kendi renkleri (turuncu #ED6D00, siyah, kırık beyaz #F7F1F1) ve logoda Neometric Black (SVG olarak), sitede Poppins.
    LAYOUT: açık zemin hero, siyah showreel ve işler bandı, akordeon hizmetler, hero altında kayan gerçek müşteri logoları, turuncu iletişim bandı. */
-:root{color-scheme:light;--bg:#F7F1F1;--ink:#0d0d0d;--or:#ED6D00;--mute:#6d6765;--line:rgba(13,13,13,.13);--dk:#0d0d0d;--dk2:#191818}
+:root{color-scheme:light;--bg:#F7F1F1;--ink:#0d0d0d;--or:#ED6D00;--mute:#6d6765;--line:rgba(13,13,13,.13);--dk:#0d0d0d;--dk2:#191818;--lt:#F7F1F1;--navbg:rgba(247,241,241,.86)}
+[data-theme=dark]{color-scheme:dark;--bg:#0d0d0d;--ink:#F7F1F1;--mute:#a19a98;--line:rgba(247,241,241,.14);--dk:#151414;--dk2:#211f1f;--navbg:rgba(13,13,13,.82);--srf:#1b1a1a;--txt2:#cfc8c6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -50,10 +52,15 @@ button{font:inherit;color:inherit}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;transition:transform .5s,background .4s}
-nav.sc{background:rgba(247,241,241,.86);backdrop-filter:blur(10px)}
+nav.sc{background:var(--navbg);backdrop-filter:blur(10px)}
 nav.hide{transform:translateY(-100%)}
 .logo{display:block;color:var(--ink);--n:var(--or);transition:opacity .5s,transform .5s}
-nav:not(.sc){color:#F7F1F1}nav:not(.sc) .logo{color:#F7F1F1}nav:not(.sc) .btn{background:#F7F1F1;color:#0d0d0d}
+nav:not(.sc){color:#F7F1F1}nav:not(.sc) .logo{color:#F7F1F1}nav:not(.sc) .btn{background:#F7F1F1;color:#0d0d0d}nav:not(.sc) .tg{border-color:rgba(247,241,241,.3)}
+.na{display:flex;align-items:center;gap:10px}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,transform .5s}
+.tg:hover{border-color:var(--or)}.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;grid-area:1/1}
+.tg .i-moon{fill:currentColor;stroke:none}[data-theme=dark] .tg .i-moon,:root:not([data-theme=dark]) .tg .i-sun{display:none}
+body{transition:background-color .4s,color .4s}
 .logo svg{display:block;height:34px;width:auto;aspect-ratio:752/294}
 nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
 nav ul a{position:relative;padding:12px 0}
@@ -78,12 +85,12 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 
 /* showreel */
 #reel{height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
-.reel{width:100%;height:100%;clip-path:inset(12% 14% 12% 14% round 22px);background:var(--dk);position:relative;overflow:hidden;color:var(--bg)}
+.reel{width:100%;height:100%;clip-path:inset(12% 14% 12% 14% round 22px);background:var(--dk);position:relative;overflow:hidden;color:var(--lt)}
 .reel .names{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1vw;opacity:.16}
 .reel .names div{white-space:nowrap;font:600 clamp(48px,8vw,140px)/.9 Poppins,sans-serif;letter-spacing:-.03em}
 .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(84px,9vw,124px);aspect-ratio:1;border-radius:50%;border:0;background:var(--or);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
 .reel .cap{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#a8a19f;z-index:2}
-.reel .cap b{color:var(--bg);font:600 clamp(18px,2vw,28px)/1 Poppins,sans-serif}
+.reel .cap b{color:var(--lt);font:600 clamp(18px,2vw,28px)/1 Poppins,sans-serif}
 @media(max-width:700px){.reel{clip-path:inset(18% 4% 18% 4% round 16px)}}
 
 /* hizmetler */
@@ -110,7 +117,7 @@ h2.t{font:600 clamp(34px,5vw,84px)/.92 Poppins,sans-serif;letter-spacing:-.04em;
 @media(max-width:820px){.svg{grid-template-columns:1fr}.svg .st{position:static}}
 
 /* işler */
-#work{background:var(--dk);color:var(--bg);overflow:hidden}
+#work{background:var(--dk);color:var(--lt);overflow:hidden}
 #work .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-top:clamp(80px,10vw,140px);padding-bottom:40px}
 #work .hd p{color:#a8a19f;max-width:40ch;margin:0}
 .track{display:flex;gap:clamp(16px,2vw,28px);width:max-content;padding-bottom:clamp(80px,9vw,130px)}
@@ -144,7 +151,7 @@ h2.t{font:600 clamp(34px,5vw,84px)/.92 Poppins,sans-serif;letter-spacing:-.04em;
 .chat .m{display:grid;gap:6px}
 .chat .m small{font-size:13px;color:rgba(255,255,255,.8)}
 .chat .bb{justify-self:start;background:#fff;color:var(--ink);padding:14px 20px;border-radius:22px 22px 22px 6px;font-size:18px;font-weight:500;box-shadow:0 10px 30px rgba(120,40,0,.18)}
-.chat .r{justify-items:end}.chat .r .bb{justify-self:end;background:var(--ink);color:#fff;border-radius:22px 22px 6px 22px}
+.chat .r{justify-items:end}.chat .r .bb{justify-self:end;background:var(--ink);color:var(--bg);border-radius:22px 22px 6px 22px}
 #ct{font:600 clamp(48px,7vw,120px)/.88 Poppins,sans-serif;letter-spacing:-.045em;margin:0 0 28px}
 #ct .ln{display:block;overflow:hidden;padding:.04em 0}
 .ctl{display:flex;flex-wrap:wrap;gap:12px}
@@ -157,6 +164,15 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 .fc b{display:block;font-weight:500;margin-bottom:8px}
 .fc a,.fc p{display:block;color:var(--mute);margin:0;padding:3px 0}
 .fc a:hover,.legal a:hover{color:var(--or)}
+.fc{align-items:start;row-gap:0}
+.fc details{border-top:1px solid var(--line)}
+.fc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;padding:14px 0;font-weight:500}
+.fc summary::-webkit-details-marker{display:none}
+.fc summary:hover{color:var(--or)}
+.fc summary i{width:12px;height:12px;position:relative;flex:none}
+.fc summary i::before,.fc summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s}
+.fc summary i::after{transform:rotate(90deg)}.fc details[open] summary i::after{transform:rotate(0)}
+.fc .fd{padding-bottom:14px}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--mute)}
 @media(max-width:700px){footer{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#door{display:none}.reel{clip-path:none!important}}
@@ -170,7 +186,7 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 <nav id="nav" class="px">
   <a href="#hero" class="logo" aria-label="Garage Media 360"><svg viewBox="0 0 752 294" aria-hidden="true"><use href="#gml"/></svg></a>
   <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
-  <a href="iletisim.html#form" class="btn mag">Teklif al</a>
+  <div class="na"><button class="tg" type="button" aria-label="Açık / koyu tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button><a href="iletisim.html#form" class="btn mag">Teklif al</a></div>
 </nav>
 
 <header id="hero">
@@ -239,9 +255,9 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 <footer class="px">
   <svg class="gm" viewBox="0 0 695 1266" aria-hidden="true"><path d="M452.487 424.548H684.948V994.346C684.948 1052.73 670.532 1102.65 641.699 1144.09C612.867 1185.9 573.943 1216.54 524.928 1236C476.274 1255.82 420.051 1265.73 356.259 1265.73C224.712 1265.73 120.015 1222.48 42.1673 1135.99L150.829 1010.56C192.276 1054.89 254.085 1077.06 336.257 1077.06C364.368 1077.06 388.876 1068.23 409.779 1050.57C431.043 1032.91 441.675 1010.56 441.675 983.534V939.205C418.97 979.93 362.927 1000.29 273.547 1000.29C195.339 1000.29 130.106 973.803 77.8473 920.824C25.9491 867.845 0 798.287 0 712.15C0 625.293 26.1293 553.753 78.3879 497.53C131.007 441.307 196.06 413.195 273.547 413.195C313.912 413.195 348.691 419.502 377.884 432.116C407.437 444.73 428.701 462.39 441.675 485.096L452.487 424.548ZM271.925 779.726C291.387 797.025 314.813 805.675 342.204 805.675C369.955 805.675 393.381 797.025 412.482 779.726C431.944 762.066 441.675 739.541 441.675 712.15C441.675 684.759 431.944 662.414 412.482 645.115C393.381 627.455 369.955 618.625 342.204 618.625C314.813 618.625 291.387 627.455 271.925 645.115C252.823 662.414 243.273 684.759 243.273 712.15C243.273 739.541 252.823 762.066 271.925 779.726Z" fill="var(--or)"/><path d="M163.695 134.719C191.95 140.341 214.584 151.153 231.595 167.155C248.606 183.013 257.111 202.98 257.111 227.054C257.111 245.94 251.777 262.302 241.109 276.142C230.441 289.981 216.313 300.361 198.726 307.28C181.138 314.056 161.244 317.444 139.043 317.444C116.121 317.444 95.9386 314.128 78.495 307.497C61.0515 300.865 47.0678 290.63 36.544 276.79C26.0202 262.807 20.7583 246.012 20.7583 226.406L87.1447 222.297C87.1447 236.281 91.9741 247.093 101.633 254.734C111.436 262.23 123.906 265.978 139.043 265.978C154.324 265.978 166.722 261.797 176.237 253.436C185.895 244.931 190.725 233.83 190.725 220.135C190.725 203.268 183.517 190.221 169.101 180.995C154.829 171.624 135.295 167.804 110.499 169.534L88.6584 132.34L173.858 56.223H24.2182V3.24364H246.299V56.223L163.695 134.719Z" fill="currentColor"/><path d="M391.156 3.45988L324.12 107.256C337.527 102.355 354.899 101.346 376.235 104.229C402.328 108.265 423.159 119.726 438.729 138.611C454.298 157.497 462.083 179.986 462.083 206.079C462.083 227.271 456.605 246.372 445.649 263.383C434.692 280.25 419.627 293.369 400.454 302.739C381.28 311.966 359.728 316.579 335.797 316.579C311.722 316.579 290.098 311.966 270.925 302.739C251.751 293.369 236.686 280.25 225.73 263.383C214.918 246.516 209.512 227.415 209.512 206.079C209.512 185.32 216.864 163.335 231.569 140.125L319.796 3.45988H391.156ZM335.797 269.438C352.52 269.438 366.648 263.527 378.181 251.706C389.714 239.885 395.48 224.676 395.48 206.079C395.48 189.789 389.642 176.021 377.965 164.777C366.432 153.532 352.376 147.91 335.797 147.91C319.219 147.91 305.091 153.532 293.414 164.777C281.737 176.021 275.898 189.789 275.898 206.079C275.898 224.676 281.665 239.885 293.198 251.706C304.731 263.527 318.931 269.438 335.797 269.438Z" fill="currentColor"/><path d="M555.906 317.011C513.667 317.011 480.005 302.739 454.921 274.195C429.837 245.507 417.295 206.944 417.295 158.506C417.295 110.067 429.837 71.5762 454.921 43.0322C480.005 14.3441 513.667 0 555.906 0C598.001 0 631.591 14.3441 656.675 43.0322C681.903 71.5762 694.518 110.067 694.518 158.506C694.518 206.944 681.903 245.507 656.675 274.195C631.591 302.739 598.001 317.011 555.906 317.011ZM501.197 229.866C513.883 247.453 532.12 256.247 555.906 256.247C579.693 256.247 597.857 247.453 610.399 229.866C623.086 212.134 629.429 188.347 629.429 158.506C629.429 128.52 623.158 104.805 610.616 87.3619C598.073 69.7742 579.837 60.9804 555.906 60.9804C531.975 60.9804 513.739 69.7742 501.197 87.3619C488.655 104.805 482.384 128.52 482.384 158.506C482.384 188.347 488.655 212.134 501.197 229.866Z" fill="currentColor"/></svg>
   <div class="fc">
-    <div><b>Adres</b><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></div>
-    <div><b>Takip edin</b><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></div>
-    <div><b>Menü</b><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a><a href="iletisim.html">İletişim</a></div>
+    <details><summary>Adres<i aria-hidden="true"></i></summary><div class="fd"><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></div></details>
+    <details><summary>Takip edin<i aria-hidden="true"></i></summary><div class="fd"><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></div></details>
+    <details><summary>Menü<i aria-hidden="true"></i></summary><div class="fd"><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a><a href="iletisim.html">İletişim</a></div></details>
   </div>
   <div class="legal"><span>© 2026 Garage Media 360</span><span><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="erisilebilirlik.html">Erişilebilirlik Bildirimi</a></span></div>
 </footer>
@@ -279,6 +295,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!window.gsap||reduce){$('#door')?.remove();$('.reel').style.clipPath='none'}
 else{
 gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('gm-tema',r.dataset.theme)}catch(e){}}));
+if(!location.hash)scrollTo(0,0);
 let lenis=null;
 if(window.Lenis){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el):el.scrollIntoView({behavior:'smooth'})}));

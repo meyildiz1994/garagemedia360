@@ -5,6 +5,7 @@ $$('.ph h1 .ln').forEach(ln=>{const t=ln.textContent;ln.textContent='';t.split(/
 const f=$('#cf');if(f){const m=$('#cfm');f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim()&&(i.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.classList.toggle('bad',!v);if(!v)ok=false});if(!ok){m.textContent='Lütfen işaretli alanları doldurun.';return}
  const d=new FormData(f),konu=d.getAll('konu').join(', ')||'Genel';const body=`Ad Soyad: ${d.get('ad')} ${d.get('soyad')}\nE-posta: ${d.get('eposta')}\nŞirket: ${d.get('sirket')||'-'}\nKonu: ${konu}\nBütçe: ${d.get('butce')}\n\n${d.get('mesaj')}`;
  location.href='mailto:garage@garagemedia360.com?subject='+encodeURIComponent('Web sitesi: '+konu)+'&body='+encodeURIComponent(body);m.textContent='E-posta uygulamanız açılıyor. Açılmazsa garage@garagemedia360.com adresine yazabilirsiniz.'})}
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('gm-tema',r.dataset.theme)}catch(e){}}));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!window.gsap||reduce)return;
 gsap.registerPlugin(ScrollTrigger);
 let lenis=null;if(window.Lenis){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
