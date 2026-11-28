@@ -173,6 +173,7 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 .fc summary i::before,.fc summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s}
 .fc summary i::after{transform:rotate(90deg)}.fc details[open] summary i::after{transform:rotate(0)}
 .fc .fd{padding-bottom:14px}
+@media(min-width:701px){.fc details{border-top:0}.fc summary{cursor:default;padding:0 0 8px}.fc summary:hover{color:inherit}.fc summary i{display:none}.fc .fd{padding-bottom:0}}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--mute)}
 @media(max-width:700px){footer{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#door{display:none}.reel{clip-path:none!important}}
@@ -295,6 +296,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!window.gsap||reduce){$('#door')?.remove();$('.reel').style.clipPath='none'}
 else{
 gsap.registerPlugin(ScrollTrigger);
+{const mq=matchMedia('(min-width:701px)'),fd=[...document.querySelectorAll('.fc details')],sync=()=>fd.forEach(d=>d.open=mq.matches);sync();mq.addEventListener('change',sync);fd.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{if(mq.matches)e.preventDefault()}))}
 document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('gm-tema',r.dataset.theme)}catch(e){}}));
 if(!location.hash)scrollTo(0,0);
 let lenis=null;
