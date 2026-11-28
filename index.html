@@ -156,6 +156,27 @@ h2.t{font:600 clamp(34px,5vw,84px)/.92 Poppins,sans-serif;letter-spacing:-.04em;
 .ctl{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:820px){.ctg{grid-template-columns:1fr}}
 
+/* iletişim */
+#iletisim{padding-block:clamp(80px,10vw,140px);border-bottom:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.ci{color:var(--mute);max-width:36ch;margin:0 0 36px}
+.cd{margin:0;display:grid;gap:22px}
+.cd dt{font-size:13px;color:var(--mute);margin-bottom:4px}
+.cd dd{margin:0;font-size:17px;font-weight:500}
+.cd a{transition:color .3s}.cd a:hover{color:var(--or)}
+.cd .so{display:flex;flex-wrap:wrap;gap:6px 18px}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cf .w{grid-column:1/-1}
+.cf label span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.cf input,.cf textarea,.cf select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);padding:10px 0;border-radius:0;transition:border-color .3s;outline:0}
+.cf textarea{resize:vertical;min-height:120px}
+.cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--or)}
+.cf .bad{border-color:#c0392b}
+.fb{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.fb small{color:var(--mute);font-size:14px}
+@media(max-width:820px){.cg{grid-template-columns:1fr}}
+@media(max-width:520px){.cf{grid-template-columns:1fr}}
+
 footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
 .gm{display:block;width:clamp(84px,11vw,150px);height:auto;color:var(--ink)}
 .fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;font-size:15px}
@@ -174,8 +195,8 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 
 <nav id="nav" class="px">
   <a href="#hero" class="logo" aria-label="Garage Media 360"><svg viewBox="0 0 752 294" aria-hidden="true"><use href="#gml"/></svg></a>
-  <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="#cta">İletişim</a></li></ul>
-  <a href="#cta" class="btn mag">Teklif al</a>
+  <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a href="#iletisim" class="btn mag">Teklif al</a>
 </nav>
 
 <header id="hero" class="px">
@@ -236,18 +257,40 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
     <div>
       <h2 id="ct"><span class="ln">Sıradaki</span><span class="ln">proje sizin.</span></h2>
       <div class="ctl">
-        <a class="btn mag" href="https://www.garagemedia360.com/contact">İletişime geçin <span aria-hidden="true">→</span></a>
+        <a class="btn mag" href="#iletisim">İletişime geçin <span aria-hidden="true">→</span></a>
         <a class="btn lt mag" href="https://www.instagram.com/garagemedia360/">@garagemedia360</a>
       </div>
     </div>
   </div>
 </section>
 
+<section id="iletisim" class="px">
+  <div class="cg">
+    <div>
+      <h2 class="t">İletişim</h2>
+      <p class="ci">Projenizi kısaca anlatın, size dönüş yapalım.</p>
+      <dl class="cd">
+        <div><dt>E-posta</dt><dd><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></dd></div>
+        <div><dt>Adres</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Halkal%C4%B1+Merkez+Mah.+1.+%C4%B0kitelli+Cad.+No%3A25G+K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece+%C4%B0stanbul">Halkalı Merkez Mah. 1. İkitelli Cad. No:25G<br>Küçükçekmece / İstanbul</a></dd></div>
+        <div><dt>Sosyal</dt><dd class="so"><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></dd></div>
+      </dl>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <label><span>Ad</span><input name="ad" autocomplete="given-name" required></label>
+      <label><span>Soyad</span><input name="soyad" autocomplete="family-name"></label>
+      <label class="w"><span>E-posta</span><input name="eposta" type="email" autocomplete="email" required></label>
+      <label class="w"><span>Konu</span><select name="konu"><option>Sosyal medya yönetimi</option><option>Reklam ve video çekimi</option><option>Dijital kampanya</option><option>Etkinlik ve PR</option><option>Marka stratejisi</option><option>Web ve UX-UI</option><option>Diğer</option></select></label>
+      <label class="w"><span>Mesajınız</span><textarea name="mesaj" rows="5" required></textarea></label>
+      <div class="w fb"><button class="btn or mag" type="submit">Gönder <span aria-hidden="true">→</span></button><small id="cfm" role="status"></small></div>
+    </form>
+  </div>
+</section>
+
 <footer class="px">
   <svg class="gm" viewBox="0 0 695 1266" aria-hidden="true"><path d="M452.487 424.548H684.948V994.346C684.948 1052.73 670.532 1102.65 641.699 1144.09C612.867 1185.9 573.943 1216.54 524.928 1236C476.274 1255.82 420.051 1265.73 356.259 1265.73C224.712 1265.73 120.015 1222.48 42.1673 1135.99L150.829 1010.56C192.276 1054.89 254.085 1077.06 336.257 1077.06C364.368 1077.06 388.876 1068.23 409.779 1050.57C431.043 1032.91 441.675 1010.56 441.675 983.534V939.205C418.97 979.93 362.927 1000.29 273.547 1000.29C195.339 1000.29 130.106 973.803 77.8473 920.824C25.9491 867.845 0 798.287 0 712.15C0 625.293 26.1293 553.753 78.3879 497.53C131.007 441.307 196.06 413.195 273.547 413.195C313.912 413.195 348.691 419.502 377.884 432.116C407.437 444.73 428.701 462.39 441.675 485.096L452.487 424.548ZM271.925 779.726C291.387 797.025 314.813 805.675 342.204 805.675C369.955 805.675 393.381 797.025 412.482 779.726C431.944 762.066 441.675 739.541 441.675 712.15C441.675 684.759 431.944 662.414 412.482 645.115C393.381 627.455 369.955 618.625 342.204 618.625C314.813 618.625 291.387 627.455 271.925 645.115C252.823 662.414 243.273 684.759 243.273 712.15C243.273 739.541 252.823 762.066 271.925 779.726Z" fill="var(--or)"/><path d="M163.695 134.719C191.95 140.341 214.584 151.153 231.595 167.155C248.606 183.013 257.111 202.98 257.111 227.054C257.111 245.94 251.777 262.302 241.109 276.142C230.441 289.981 216.313 300.361 198.726 307.28C181.138 314.056 161.244 317.444 139.043 317.444C116.121 317.444 95.9386 314.128 78.495 307.497C61.0515 300.865 47.0678 290.63 36.544 276.79C26.0202 262.807 20.7583 246.012 20.7583 226.406L87.1447 222.297C87.1447 236.281 91.9741 247.093 101.633 254.734C111.436 262.23 123.906 265.978 139.043 265.978C154.324 265.978 166.722 261.797 176.237 253.436C185.895 244.931 190.725 233.83 190.725 220.135C190.725 203.268 183.517 190.221 169.101 180.995C154.829 171.624 135.295 167.804 110.499 169.534L88.6584 132.34L173.858 56.223H24.2182V3.24364H246.299V56.223L163.695 134.719Z" fill="currentColor"/><path d="M391.156 3.45988L324.12 107.256C337.527 102.355 354.899 101.346 376.235 104.229C402.328 108.265 423.159 119.726 438.729 138.611C454.298 157.497 462.083 179.986 462.083 206.079C462.083 227.271 456.605 246.372 445.649 263.383C434.692 280.25 419.627 293.369 400.454 302.739C381.28 311.966 359.728 316.579 335.797 316.579C311.722 316.579 290.098 311.966 270.925 302.739C251.751 293.369 236.686 280.25 225.73 263.383C214.918 246.516 209.512 227.415 209.512 206.079C209.512 185.32 216.864 163.335 231.569 140.125L319.796 3.45988H391.156ZM335.797 269.438C352.52 269.438 366.648 263.527 378.181 251.706C389.714 239.885 395.48 224.676 395.48 206.079C395.48 189.789 389.642 176.021 377.965 164.777C366.432 153.532 352.376 147.91 335.797 147.91C319.219 147.91 305.091 153.532 293.414 164.777C281.737 176.021 275.898 189.789 275.898 206.079C275.898 224.676 281.665 239.885 293.198 251.706C304.731 263.527 318.931 269.438 335.797 269.438Z" fill="currentColor"/><path d="M555.906 317.011C513.667 317.011 480.005 302.739 454.921 274.195C429.837 245.507 417.295 206.944 417.295 158.506C417.295 110.067 429.837 71.5762 454.921 43.0322C480.005 14.3441 513.667 0 555.906 0C598.001 0 631.591 14.3441 656.675 43.0322C681.903 71.5762 694.518 110.067 694.518 158.506C694.518 206.944 681.903 245.507 656.675 274.195C631.591 302.739 598.001 317.011 555.906 317.011ZM501.197 229.866C513.883 247.453 532.12 256.247 555.906 256.247C579.693 256.247 597.857 247.453 610.399 229.866C623.086 212.134 629.429 188.347 629.429 158.506C629.429 128.52 623.158 104.805 610.616 87.3619C598.073 69.7742 579.837 60.9804 555.906 60.9804C531.975 60.9804 513.739 69.7742 501.197 87.3619C488.655 104.805 482.384 128.52 482.384 158.506C482.384 188.347 488.655 212.134 501.197 229.866Z" fill="currentColor"/></svg>
   <div class="fc">
-    <div><b>Adres</b><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p></div>
-    <div><b>Takip edin</b><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a><a href="#">X</a></div>
+    <div><b>Adres</b><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></div>
+    <div><b>Takip edin</b><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></div>
     <div><b>Menü</b><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a></div>
   </div>
   <div class="legal"><span>© 2026 Garage Media 360</span><span>Gizlilik Politikası · Erişilebilirlik Bildirimi</span></div>
@@ -284,6 +327,10 @@ $$('#ct .ln').forEach(ln=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nod
 document.fonts&&document.fonts.ready.then(()=>{window.ScrollTrigger&&ScrollTrigger.refresh()});
 /* son işler kartı */
 const its=$$('#nw .it');let cur=0;its.forEach((e,i)=>e.style.transform=i?'translateY(110%)':'none');
+/* iletişim formu: e-posta uygulamasında hazır mesaj açar */
+{const f=$('#cf'),m=$('#cfm');f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim()&&(i.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.classList.toggle('bad',!v);if(!v)ok=false});if(!ok){m.textContent='Lütfen işaretli alanları doldurun.';return}
+ const d=Object.fromEntries(new FormData(f));const body=`Ad Soyad: ${d.ad} ${d.soyad}\nE-posta: ${d.eposta}\nKonu: ${d.konu}\n\n${d.mesaj}`;
+ location.href='mailto:garage@garagemedia360.com?subject='+encodeURIComponent('Web sitesi: '+d.konu)+'&body='+encodeURIComponent(body);m.textContent='E-posta uygulamanız açılıyor. Açılmazsa garage@garagemedia360.com adresine yazabilirsiniz.'})}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!window.gsap||reduce){$('#door')?.remove();$('.reel').style.clipPath='none'}
 else{
