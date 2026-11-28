@@ -282,7 +282,7 @@ intro.to(c,{v:360,duration:1.4,ease:'power2.inOut',onUpdate:()=>$('#cnt').textCo
  .to('.hmeta span,.hsub>*,nav',{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.06},'-=.9');
 
 /* hero parallax çıkış */
-gsap.to('#ht .ch',{yPercent:-30,ease:'none',stagger:.02,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#ht .ln',{yPercent:-25,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 /* showreel kadrajı scroll ile tam ekrana açılır */
 gsap.timeline({scrollTrigger:{trigger:'#reel',start:'top top',end:'+=120%',pin:true,scrub:.8}}).to('.reel',{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'}).from('.rl,.rr',{opacity:0,y:20,ease:'none'},.5);
 
