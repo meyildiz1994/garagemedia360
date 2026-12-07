@@ -71,7 +71,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 /* hero */
 #hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#0d0d0d;color:#F7F1F1;overflow:hidden;padding-bottom:clamp(8px,1.5vw,20px)}
 .hbg{position:absolute;inset:0;overflow:hidden}
-.hbg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%;will-change:transform}
+.hbg video{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%;will-change:transform}
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.6) 0%,rgba(13,13,13,.45) 35%,rgba(13,13,13,.82) 70%,#0d0d0d 100%)}
 .hc{position:relative;padding-top:120px;padding-bottom:clamp(28px,4vh,48px)}
 .hk{margin:0 0 18px;font-size:14px;color:rgba(247,241,241,.75);display:flex;align-items:center;gap:10px}
@@ -125,6 +125,8 @@ h2.t{font:600 clamp(34px,5vw,84px)/.92 Poppins,sans-serif;letter-spacing:-.04em;
 .pj .im{container-type:inline-size;aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;background:var(--dk2)}
 .pj .im .in{position:absolute;inset:-8% 0;display:flex;align-items:flex-end;padding:clamp(18px,2vw,28px)}
 .pj .im .in b{font:600 10cqw/.86 Poppins,sans-serif;letter-spacing:-.04em;color:#3a3533}
+.pj .im .md{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pj .im .in:has(.md) b{position:relative;color:#F7F1F1;opacity:0}
 .pj .im em{position:absolute;top:18px;right:18px;font-style:normal;font-size:12px;color:#7a7371;border:1px solid #333;border-radius:99px;padding:5px 11px}
 .pj .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pj:hover .im::after{transform:scaleX(1)}
@@ -245,7 +247,7 @@ body.mo nav{color:#F7F1F1;background:transparent;backdrop-filter:none}body.mo na
 </ul><div class="mf"><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a><span><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a></span></div></div>
 
 <header id="hero">
-  <div class="hbg" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1280" height="853" fetchpriority="high"></div>
+  <div class="hbg" aria-hidden="true"><video class="hv" muted loop playsinline preload="auto" poster="assets/media/hero-yatay.webp"></video></div>
   <div class="hc px">
     <p class="hk">İstanbul · Medya ve iletişim ajansı</p>
     <h1 id="ht"><span class="ln">Strateji,</span><span class="ln">yaratıcılıkla buluşuyor.</span></h1>
@@ -286,7 +288,7 @@ body.mo nav{color:#F7F1F1;background:transparent;backdrop-filter:none}body.mo na
 </section>
 
 <section id="work">
-  <div class="hd px"><h2 class="t">Projelerimiz<br>konuşsun</h2><p>Sosyal medya, etkinlik ve reklam tarafında öne çıkan işlerimizden bir seçki. Görseller ve videolar eklenecek.</p></div>
+  <div class="hd px"><h2 class="t">Projelerimiz<br>konuşsun</h2><p>Sosyal medya, etkinlik ve reklam tarafında öne çıkan işlerimizden bir seçki.</p></div>
   <div class="track px" id="track"></div>
 </section>
 
@@ -350,12 +352,13 @@ body.mo nav{color:#F7F1F1;background:transparent;backdrop-filter:none}body.mo na
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* içerik: Instagram ve mevcut siteden */
 const works=[
- ["Vadistanbul","Winter Wonder","Etkinlik & Organizasyon"],
- ["Crova Coffee","Reels serisi ve ürün çekimleri","Sosyal Medya & Marka Yönetimi"],
- ["Tria Kuaför","Sosyal medya yönetimi","Sosyal Medya & Marka Yönetimi"],
+ ["Vadistanbul","Winter Wonder","Etkinlik & Organizasyon","vadistanbul"],
+ ["Crova Coffee","Reels serisi ve ürün çekimleri","Sosyal Medya & Marka Yönetimi","crova"],
+ ["Fonem","Ürün çekimleri","Reklam & Kreatif Kampanyalar","fonem"],
+ ["Mani Architects","Marka içerikleri ve çekim","Sosyal Medya & Marka Yönetimi","mani.webp"],
  ["Paprika Orkestrası","Beste Menajerlik ile sahne çekimleri","Etkinlik & Organizasyon"],
- ["Tonika","Ürün ve kampanya çalışmaları","Reklam & Kreatif Kampanyalar"],
- ["Mani Architects","Marka içerikleri ve çekim","Sosyal Medya & Marka Yönetimi"]];
+ ["Tria Kuaför","Sosyal medya yönetimi","Sosyal Medya & Marka Yönetimi"],
+ ["Tonika","Ürün ve kampanya çalışmaları","Reklam & Kreatif Kampanyalar"]];
 const svc=[
  ["Sosyal Medya Yönetimi","Hesaplarınızı aylık plana göre yönetiyor, içerikleri tasarlıyor ve sonuçları her ay raporluyoruz.",["Instagram ve diğer platformların yönetimi","İçerik stratejisi ve aylık planlama","Post, Reels ve Story tasarımları","Topluluk ve hesap yönetimi","Aylık performans raporlaması"]],
  ["Prodüksiyon & İçerik Üretimi","Kısa videodan etkinlik çekimine kadar prodüksiyonu kendi ekibimizle yapıyoruz.",["Reels ve kısa video prodüksiyonu","After movie çekimleri","Etkinlik ve organizasyon çekimleri","Fotoğraf çekimleri"]],
@@ -365,8 +368,12 @@ const svc=[
  ["Etkinlik & Organizasyon Yönetimi","Konser, sahne ve kurumsal etkinlikleri planlıyor ve yönetiyoruz.",["Konser ve sahne organizasyonları","Kurumsal etkinlikler"]],
  ["PR & Marka İletişimi","Influencer iş birlikleri ve tanıtım çalışmalarıyla markanızı doğru kitleye duyuruyoruz.",["Influencer iş birlikleri","Marka iletişim stratejileri","Tanıtım ve iletişim çalışmaları"]],
  ["Marka Stratejisi & Danışmanlık","Konumlandırmadan kampanya planına, markanın büyüme yol haritasını birlikte çiziyoruz.",["Marka konumlandırma","Pazarlama stratejisi","İletişim danışmanlığı","Kampanya planlama","Dijital büyüme stratejileri"]]];
-$('#track').innerHTML=works.map(w=>`<a class="pj" href="https://www.instagram.com/garagemedia360/" data-hover="Gör"><div class="im"><div class="in"><b>${w[0]}</b></div><em>Görsel eklenecek</em></div><div class="mt"><b>${w[0]}</b><span>${w[1]}<br><i>${w[2]}</i></span></div></a>`).join('');
+const med=w=>!w[3]?'':w[3].endsWith('.webp')?`<img class="md" src="assets/media/${w[3]}" alt="${w[0]} çalışması" loading="lazy" width="800" height="1000">`:`<video class="md" muted loop playsinline preload="none" poster="assets/media/${w[3]}.webp" aria-label="${w[0]} çekimi"><source src="assets/media/${w[3]}.mp4" type="video/mp4"></video>`;
+$('#track').innerHTML=works.map(w=>`<a class="pj" href="https://www.instagram.com/garagemedia360/" data-hover="Gör"><div class="im"><div class="in">${med(w)}<b>${w[0]}</b></div>${w[3]?'':'<em>Görsel eklenecek</em>'}</div><div class="mt"><b>${w[0]}</b><span>${w[1]}<br><i>${w[2]}</i></span></div></a>`).join('');
 $('#acc').innerHTML=svc.map((s,i)=>`<details${i?'':' open'}><summary>${s[0]}<i aria-hidden="true"></i></summary><div class="bd"><div><p>${s[1]}</p><div class="chips">${s[2].map(c=>`<span>${c}</span>`).join('')}</div></div></div></details>`).join('');
+/* hero videosu: ekran yönüne göre kaynak; kartlardaki videolar görünürken oynar */
+{const hv=$('.hv'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,set=()=>{const k=matchMedia('(max-aspect-ratio:4/5)').matches?'hero-dikey':'hero-yatay';if(hv.dataset.k===k)return;hv.dataset.k=k;hv.poster=`assets/media/${k}.webp`;if(!rm){hv.src=`assets/media/${k}.mp4`;hv.play().catch(()=>{})}};set();addEventListener('resize',set);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm){v.play().catch(()=>{})}else v.pause()}),{rootMargin:'100px'});$$('.pj video').forEach(v=>io.observe(v))}
 /* tam ekran menü */
 {const m=$('#menu'),b=$('.mb');let t;const set=o=>{clearTimeout(t);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.body.classList.toggle('mo',o);if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));window.__lenis?.stop()}else{m.classList.remove('on');t=setTimeout(()=>m.hidden=true,700);window.__lenis?.start()}};
  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))set(false)});matchMedia('(min-width:781px)').addEventListener('change',e=>{if(e.matches)set(false)})}
@@ -389,7 +396,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAtt
 
 /* kepenk açılışı */
 const c={v:0};
-gsap.set('#ht .ch',{yPercent:110});gsap.set('.hk,.hf,nav,.refs',{autoAlpha:0,y:16});gsap.set('.hbg img',{scale:1.18});
+gsap.set('#ht .ch',{yPercent:110});gsap.set('.hk,.hf,nav,.refs',{autoAlpha:0,y:16});gsap.set('.hbg video',{scale:1.18});
 gsap.timeline({onComplete:()=>{lenis?.start();$('#door').remove()}})
  .to(c,{v:360,duration:1.3,ease:'power2.inOut',onUpdate:()=>$('#cnt').textContent=Math.round(c.v)})
  .to('#door .lg',{autoAlpha:0,y:-10,duration:.3},'+=.15')
@@ -398,13 +405,13 @@ gsap.timeline({onComplete:()=>{lenis?.start();$('#door').remove()}})
  .to('#door .lt',{opacity:1,duration:.4},'<')
  .to('#door',{yPercent:-100,duration:1.4,ease:'power3.inOut'},'<')
  .to('#door .lt',{opacity:0,duration:.5},'-=.5')
- .to('.hbg img',{scale:1.04,duration:2.4,ease:'power3.out'},'-=1.2')
+ .to('.hbg video',{scale:1.04,duration:2.4,ease:'power3.out'},'-=1.2')
  .to('#ht .ch',{yPercent:0,duration:1.2,ease:'expo.out',stagger:.025},'-=2.0')
  .to('.hk,.hf,nav,.refs',{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.07},'-=.9');
 
 
 /* hero scroll çıkışı */
-gsap.to('.hbg img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hbg video',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hc',{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
 /* showreel kadrajı açılır, isimler kayar */
