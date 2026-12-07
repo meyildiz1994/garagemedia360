@@ -177,6 +177,51 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--mute)}
 @media(min-width:701px){footer{grid-template-columns:auto minmax(0,1fr);align-items:start}.fl{justify-self:start}}
 @media(max-width:700px){.fc{grid-template-columns:1fr}}
+
+/* sektörler + süreç */
+#sek,#surec{padding-block:clamp(80px,10vw,150px)}
+#surec{padding-top:0}
+#sek .hd,#surec .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+#sek .hd p,#surec .hd p{color:var(--mute);max-width:40ch;margin:0}
+.sl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sl li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:center;padding:clamp(20px,2.4vw,34px) 0;border-bottom:1px solid var(--line);position:relative}
+.sl li::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sl li:hover::before{transform:scaleX(1)}
+.sl span,.pr span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sl b{font:600 clamp(26px,3.4vw,54px)/1 Poppins,sans-serif;letter-spacing:-.035em;transition:color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sl li:hover b{color:var(--or);transform:translateX(10px)}
+.sl p{margin:0;color:var(--mute);max-width:40ch}
+@media(max-width:700px){.sl li{grid-template-columns:36px minmax(0,1fr)}.sl p{grid-column:2}}
+.pr{list-style:none;margin:0;padding:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,32px);position:relative}
+.pr::before,.pr::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.pr::after{background:var(--or);height:2px;top:-.5px;transform:scaleX(var(--p,1));transform-origin:left}
+.pr li{position:relative}
+.pr li::before{content:"";position:absolute;top:-33px;left:0;width:10px;height:10px;border-radius:50%;background:var(--or)}
+.pr b{display:block;font:600 clamp(22px,2vw,30px)/1.1 Poppins,sans-serif;letter-spacing:-.02em;margin:10px 0 10px}
+.pr p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.pr{grid-template-columns:1fr;padding:0 0 0 28px;gap:28px}.pr::before,.pr::after{right:auto;bottom:0;width:1px;height:auto}.pr::after{width:2px;left:-.5px;transform:scaleY(var(--p,1));transform-origin:top}.pr li::before{top:6px;left:-32px}.pr b{margin-top:4px}}
+.pj .mt i{font-style:normal;color:var(--or)}
+
+/* tam ekran menü (mobil) */
+.mb{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;padding:0;position:relative}
+nav:not(.sc) .mb{border-color:rgba(247,241,241,.3)}
+.mb i{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.mb i:first-child{top:18px}.mb i:last-child{top:24px}
+.mb[aria-expanded=true] i:first-child{transform:translateY(3px) rotate(45deg)}.mb[aria-expanded=true] i:last-child{transform:translateY(-3px) rotate(-45deg)}
+@media(max-width:780px){.mb{display:block}.na .btn{display:none}}
+#menu{position:fixed;inset:0;z-index:45;background:#0d0d0d;color:#F7F1F1;display:flex;flex-direction:column;justify-content:space-between;padding-top:110px;padding-bottom:28px;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+#menu.on{clip-path:inset(0 0 0 0)}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{overflow:hidden;border-bottom:1px solid rgba(247,241,241,.1)}
+#menu li a{display:flex;align-items:baseline;gap:14px;padding:10px 0;font:600 clamp(40px,11vw,76px)/1.05 Poppins,sans-serif;letter-spacing:-.04em;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.7,.2,1),color .3s;transition-delay:calc(.25s + var(--i)*.06s)}
+#menu.on li a{transform:none}
+#menu li a:hover{color:var(--or)}
+#menu small{font-size:12px;font-weight:400;letter-spacing:0;color:#8d8785}
+#menu .mf{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:14px;color:#a8a19f;opacity:0;transition:opacity .5s .6s}
+#menu.on .mf{opacity:1}
+#menu .mf span{display:flex;gap:16px}
+body.mo nav{color:#F7F1F1;background:transparent;backdrop-filter:none}body.mo nav .logo{color:#F7F1F1}
+@media (prefers-reduced-motion:reduce){#menu,#menu li a{transition:none}}
 @media (prefers-reduced-motion:reduce){#door{display:none}.reel{clip-path:none!important}}
 </style>
 </head>
@@ -187,9 +232,16 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 
 <nav id="nav" class="px">
   <a href="#hero" class="logo" aria-label="Garage Media 360"><svg viewBox="0 0 752 294" aria-hidden="true"><use href="#gml"/></svg></a>
-  <ul><li><a href="#work">İşler</a></li><li><a href="#svc">Hizmetler</a></li><li><a href="#ref">Referanslar</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
-  <div class="na"><button class="tg" type="button" aria-label="Açık / koyu tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button><a href="iletisim.html#form" class="btn mag">Teklif al</a></div>
+  <ul><li><a href="#svc">Hizmetler</a></li><li><a href="#work">Projeler</a></li><li><a href="#sek">Sektörler</a></li><li><a href="#surec">Süreç</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+  <div class="na"><button class="tg" type="button" aria-label="Açık / koyu tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button><a href="iletisim.html#form" class="btn mag">Teklif al</a><button class="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </nav>
+<div id="menu" class="px" hidden><ul>
+  <li style="--i:0"><a href="#svc"><small>01</small>Hizmetler</a></li>
+  <li style="--i:1"><a href="#work"><small>02</small>Projeler</a></li>
+  <li style="--i:2"><a href="#sek"><small>03</small>Sektörler</a></li>
+  <li style="--i:3"><a href="#surec"><small>04</small>Süreç</a></li>
+  <li style="--i:4"><a href="iletisim.html"><small>05</small>İletişim</a></li>
+</ul><div class="mf"><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a><span><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a></span></div></div>
 
 <header id="hero">
   <div class="hbg" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1280" height="853" fetchpriority="high"></div>
@@ -227,14 +279,36 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 
 <section id="svc" class="px">
   <div class="svg">
-    <div class="st"><h2 class="t">Ne<br>yapıyoruz</h2><p>Altı disiplin, tek ekip. Stratejiyi kuran ekip, çekimi yapan ve reklamı yöneten ekiple aynı masada oturuyor.</p></div>
+    <div class="st"><h2 class="t">Ne<br>yapıyoruz</h2><p>Sekiz disiplin, tek ekip. Stratejiyi kuran ekip, çekimi yapan ve reklamı yöneten ekiple aynı masada oturuyor.</p></div>
     <div class="acc" id="acc"></div>
   </div>
 </section>
 
 <section id="work">
-  <div class="hd px"><h2 class="t">Seçili<br>işler</h2><p>Instagram'da paylaştığımız son projelerden bir seçki. Görseller ve videolar eklenecek.</p></div>
+  <div class="hd px"><h2 class="t">Projelerimiz<br>konuşsun</h2><p>Sosyal medya, etkinlik ve reklam tarafında öne çıkan işlerimizden bir seçki. Görseller ve videolar eklenecek.</p></div>
   <div class="track px" id="track"></div>
+</section>
+
+<section id="sek" class="px">
+  <div class="hd"><h2 class="t">Sektörler</h2><p>Farklı sektörlerden markalarla çalışıyoruz. En çok deneyim biriktirdiğimiz alanlar:</p></div>
+  <ol class="sl">
+    <li><span>01</span><b>Yiyecek &amp; İçecek</b><p>Restoranlar, kafeler, pastaneler ve gıda markaları.</p></li>
+    <li><span>02</span><b>Güzellik &amp; Yaşam</b><p>Kuaförler, güzellik merkezleri ve kişisel bakım markaları.</p></li>
+    <li><span>03</span><b>Gayrimenkul &amp; İnşaat</b><p>Gayrimenkul ve inşaat firmaları.</p></li>
+    <li><span>04</span><b>Etkinlik &amp; Eğlence</b><p>Etkinlik, konser ve organizasyon sektörü.</p></li>
+    <li><span>05</span><b>Eğitim</b><p>Eğitim kurumları ve yurt dışı eğitim danışmanlıkları.</p></li>
+  </ol>
+</section>
+
+<section id="surec" class="px">
+  <div class="hd"><h2 class="t">Çalışma<br>sürecimiz</h2><p>Her projede aynı beş adımı izliyoruz.</p></div>
+  <ol class="pr" id="pr">
+    <li><span>01</span><b>Keşif</b><p>Markayı, hedeflerini ve ihtiyaçlarını tanıyoruz.</p></li>
+    <li><span>02</span><b>Strateji</b><p>Markaya özel strateji ve iletişim planı oluşturuyoruz.</p></li>
+    <li><span>03</span><b>Yaratım</b><p>Kreatif fikirleri içeriklere ve projelere dönüştürüyoruz.</p></li>
+    <li><span>04</span><b>Uygulama</b><p>Kampanyaları, prodüksiyonları ve iletişim çalışmalarını hayata geçiriyoruz.</p></li>
+    <li><span>05</span><b>Optimizasyon</b><p>Sonuçları analiz ediyor, performansı sürekli geliştiriyoruz.</p></li>
+  </ol>
 </section>
 
 <section id="cta" class="px">
@@ -245,9 +319,9 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
       <div class="m"><small>Garage Media 360</small><span class="bb">🥹</span></div>
     </div>
     <div>
-      <h2 id="ct"><span class="ln">Sıradaki</span><span class="ln">proje sizin.</span></h2>
+      <h2 id="ct"><span class="ln">Birlikte</span><span class="ln">bir şeyler</span><span class="ln">üretelim.</span></h2>
       <div class="ctl">
-        <a class="btn mag" href="iletisim.html">İletişime geçin <span aria-hidden="true">→</span></a>
+        <a class="btn mag" href="iletisim.html#form">Teklif alın <span aria-hidden="true">→</span></a>
         <a class="btn lt mag" href="https://www.instagram.com/garagemedia360/">@garagemedia360</a>
       </div>
     </div>
@@ -259,7 +333,7 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
   <div class="fc">
     <details><summary>Adres<i aria-hidden="true"></i></summary><div class="fd"><p>Halkalı Merkez Mah. 1. İkitelli Cad. No:25G</p><p>Küçükçekmece / İstanbul</p><a href="mailto:garage@garagemedia360.com">garage@garagemedia360.com</a></div></details>
     <details><summary>Takip edin<i aria-hidden="true"></i></summary><div class="fd"><a href="https://www.instagram.com/garagemedia360/">Instagram</a><a href="https://www.linkedin.com/company/garagemedia360/">LinkedIn</a><a href="https://youtube.com/@garagemedia360">YouTube</a><a href="https://x.com/garagemedia360">X</a></div></details>
-    <details><summary>Menü<i aria-hidden="true"></i></summary><div class="fd"><a href="#work">İşler</a><a href="#svc">Hizmetler</a><a href="#ref">Referanslar</a><a href="iletisim.html">İletişim</a></div></details>
+    <details><summary>Menü<i aria-hidden="true"></i></summary><div class="fd"><a href="#svc">Hizmetler</a><a href="#work">Projeler</a><a href="#sek">Sektörler</a><a href="#surec">Süreç</a><a href="iletisim.html">İletişim</a></div></details>
   </div>
   <div class="legal"><span>© 2026 Garage Media 360</span><span><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="erisilebilirlik.html">Erişilebilirlik Bildirimi</a></span></div>
 </footer>
@@ -272,22 +346,27 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* içerik: Instagram ve mevcut siteden */
 const works=[
- ["Vadistanbul","Winter Wonder ve Wonder Garden","Etkinlik görselleri, sahne programı, mekân çekimi"],
- ["Crova Coffee","Reels serisi","Ürün çekimi ve sosyal medya içerikleri"],
- ["Happn","Reklam çekimi","Prodüksiyon ve kamera arkası"],
- ["Paprika Orkestrası","Beste Menajerlik iş birliği","Sahne performansı çekimleri"],
- ["Mani Architects","Marka içerikleri","Çekim ve sosyal medya"],
- ["Otomiks","Yaşadığın yerden usta bul","Sosyal medya kreatifleri"]];
+ ["Vadistanbul","Winter Wonder","Etkinlik & Organizasyon"],
+ ["Crova Coffee","Reels serisi ve ürün çekimleri","Sosyal Medya & Marka Yönetimi"],
+ ["Tria Kuaför","Sosyal medya yönetimi","Sosyal Medya & Marka Yönetimi"],
+ ["Paprika Orkestrası","Beste Menajerlik ile sahne çekimleri","Etkinlik & Organizasyon"],
+ ["Tonika Pro","Ürün ve kampanya çalışmaları","Reklam & Kreatif Kampanyalar"],
+ ["Mani Architects","Marka içerikleri ve çekim","Sosyal Medya & Marka Yönetimi"]];
 const svc=[
- ["Marka Stratejisi & Konumlandırma","Markanızın bugün nerede durduğunu ve nereye gitmesi gerektiğini netleştiriyoruz. Rakiplerden ayrışan bir konum ve tutarlı bir marka dili kuruyoruz.",["Marka analizi","Rakip ve kitle analizi","Konumlandırma","Marka dili"]],
- ["Stratejik İletişim Danışmanlığı","Doğru mesajı doğru kitleye doğru kanaldan ulaştıran iletişim planları hazırlıyoruz.",["İletişim planı","Mesaj stratejisi","Kanal planlaması"]],
- ["PR & Etkinlik Yönetimi","Lansmandan sahne programına, etkinliği planlıyor, duyuruyor ve çekiyoruz.",["Etkinlik planlama","Sahne programı","Etkinlik çekimi","Lansman"]],
- ["Dijital Kampanya Yönetimi","Performans odaklı reklam kurgularını sürekli test ediyor, ölçüyor ve büyütüyoruz.",["Meta reklamları","Google reklamları","Optimizasyon","Raporlama"]],
- ["Sosyal Medya Yönetimi","İçerik takviminden çekime, kurgudan topluluk yönetimine kadar markanızın her gün konuşan sesi oluyoruz.",["İçerik takvimi","Reels prodüksiyonu","Fotoğraf ve video","Topluluk yönetimi"]],
- ["UX-UI Tasarım & İçerik Pazarlaması","Kullanıcıyı merkeze alan arayüzler ve dönüşüm getiren içerik stratejileri tasarlıyoruz.",["Web arayüzü","Kreatif tasarım","İçerik stratejisi"]]];
-$('#track').innerHTML=works.map(w=>`<a class="pj" href="https://www.instagram.com/garagemedia360/" data-hover="Gör"><div class="im"><div class="in"><b>${w[0]}</b></div><em>Görsel eklenecek</em></div><div class="mt"><b>${w[0]}</b><span>${w[1]}<br>${w[2]}</span></div></a>`).join('');
+ ["Sosyal Medya Yönetimi","Hesaplarınızı aylık plana göre yönetiyor, içerikleri tasarlıyor ve sonuçları her ay raporluyoruz.",["Instagram ve diğer platformların yönetimi","İçerik stratejisi ve aylık planlama","Post, Reels ve Story tasarımları","Topluluk ve hesap yönetimi","Aylık performans raporlaması"]],
+ ["Prodüksiyon & İçerik Üretimi","Kısa videodan etkinlik çekimine kadar prodüksiyonu kendi ekibimizle yapıyoruz.",["Reels ve kısa video prodüksiyonu","After movie çekimleri","Etkinlik ve organizasyon çekimleri","Fotoğraf çekimleri"]],
+ ["Dijital Reklam & Performans Pazarlaması","Meta reklamlarını hedef kitle ve kampanya stratejisiyle kuruyor, sürekli optimize ediyor ve raporluyoruz.",["Meta Ads yönetimi","Instagram ve Facebook reklamları","Hedef kitle ve kampanya stratejileri","Lead ve mesaj kampanyaları","Reklam optimizasyonu ve raporlama"]],
+ ["Marka Kimliği & Grafik Tasarım","Logodan kampanya görsellerine, dijitalde ve basılıda tutarlı bir görsel dil kuruyoruz.",["Logo ve kurumsal kimlik","Marka görsel dili","Kreatif kampanya tasarımları","Dijital ve basılı tasarımlar","Marka iletişim materyalleri"]],
+ ["Web Tasarım & Dijital Deneyim","Markanızı doğru anlatan, kolay kullanılan web siteleri tasarlıyoruz.",["Web sitesi tasarımı"]],
+ ["Etkinlik & Organizasyon Yönetimi","Konser, sahne ve kurumsal etkinlikleri planlıyor ve yönetiyoruz.",["Konser ve sahne organizasyonları","Kurumsal etkinlikler"]],
+ ["PR & Marka İletişimi","Influencer iş birlikleri ve tanıtım çalışmalarıyla markanızı doğru kitleye duyuruyoruz.",["Influencer iş birlikleri","Marka iletişim stratejileri","Tanıtım ve iletişim çalışmaları"]],
+ ["Marka Stratejisi & Danışmanlık","Konumlandırmadan kampanya planına, markanın büyüme yol haritasını birlikte çiziyoruz.",["Marka konumlandırma","Pazarlama stratejisi","İletişim danışmanlığı","Kampanya planlama","Dijital büyüme stratejileri"]]];
+$('#track').innerHTML=works.map(w=>`<a class="pj" href="https://www.instagram.com/garagemedia360/" data-hover="Gör"><div class="im"><div class="in"><b>${w[0]}</b></div><em>Görsel eklenecek</em></div><div class="mt"><b>${w[0]}</b><span>${w[1]}<br><i>${w[2]}</i></span></div></a>`).join('');
 $('#acc').innerHTML=svc.map((s,i)=>`<details${i?'':' open'}><summary>${s[0]}<i aria-hidden="true"></i></summary><div class="bd"><div><p>${s[1]}</p><div class="chips">${s[2].map(c=>`<span>${c}</span>`).join('')}</div></div></div></details>`).join('');
-const nm=works.map(w=>w[0]).concat(['Kärcher','Migros Yemek','The Wings Hotels']);
+/* tam ekran menü */
+{const m=$('#menu'),b=$('.mb');let t;const set=o=>{clearTimeout(t);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.body.classList.toggle('mo',o);if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));window.__lenis?.stop()}else{m.classList.remove('on');t=setTimeout(()=>m.hidden=true,700);window.__lenis?.start()}};
+ b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))set(false)});matchMedia('(min-width:781px)').addEventListener('change',e=>{if(e.matches)set(false)})}
+const nm=works.map(w=>w[0]).concat(['Happn','Kärcher','Migros Yemek','The Wings Hotels']);
 ['.r1','.r2','.r3'].forEach((c,i)=>{const t=nm.slice(i*3).concat(nm.slice(0,i*3)).join(' · ')+' · ';$(c).textContent=t+t});
 /* logotipi harflere böl */
 $$('#ht .ln, #ct .ln').forEach(ln=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}const wd=document.createElement('span');wd.className='wd';[...w].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch;wd.appendChild(sp)});f.appendChild(wd)});c.replaceWith(f)}else if(c.tagName!=='SUP')walk(c)})};walk(ln)});
@@ -301,7 +380,7 @@ gsap.registerPlugin(ScrollTrigger);
 document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('gm-tema',r.dataset.theme)}catch(e){}}));
 if(!location.hash)scrollTo(0,0);
 let lenis=null;
-if(window.Lenis){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
+if(window.Lenis){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();window.__lenis=lenis}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el):el.scrollIntoView({behavior:'smooth'})}));
 
 /* kepenk açılışı */
@@ -348,6 +427,11 @@ mm.add('(max-width:899px)',()=>{$$('.pj').forEach(p=>gsap.from(p,{y:50,opacity:0
  const loop=gsap.to(mt,{xPercent:-50,duration:42,ease:'none',repeat:-1});
  ScrollTrigger.create({onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/180,6);gsap.to(loop,{timeScale:(s.direction<0?-1:1)*(1+v),duration:.2,overwrite:true,onComplete:()=>gsap.to(loop,{timeScale:s.direction<0?-1:1,duration:1.2})})}});
  mt.addEventListener('pointerenter',()=>gsap.to(loop,{timeScale:.15,duration:.6,overwrite:true}));mt.addEventListener('pointerleave',()=>gsap.to(loop,{timeScale:1,duration:.6,overwrite:true}));}
+
+/* süreç çizgisi + sektörler */
+gsap.fromTo('#pr',{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:'#pr',start:'top 80%',end:'bottom 55%',scrub:.6}});
+gsap.from('#pr li',{y:30,opacity:0,stagger:.12,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#pr',start:'top 80%'}});
+gsap.from('.sl li',{y:40,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.sl',start:'top 82%'}});
 
 /* iletişim: mesajlar sırayla düşer */
 gsap.from('#chat .m',{opacity:0,y:24,scale:.92,transformOrigin:'left bottom',stagger:.45,duration:.6,ease:'back.out(1.8)',scrollTrigger:{trigger:'#cta',start:'top 65%'}});
