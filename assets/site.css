@@ -107,3 +107,5 @@ footer{padding-block:clamp(48px,6vw,80px) 28px;display:grid;grid-template-column
 .legal a:hover{color:var(--or)}
 @media(min-width:701px){footer{grid-template-columns:auto minmax(0,1fr);align-items:start}.fl{justify-self:start}}
 @media(max-width:700px){.fc{grid-template-columns:1fr}}
+.doc .tbd{color:var(--mute);font-style:italic;margin:0}
+.doc ol{padding-left:20px;margin:0}.doc ol li{margin-bottom:10px}.doc ol b{color:var(--ink);font-weight:600}
